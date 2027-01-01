@@ -59,20 +59,18 @@ const stack = [
 
 export default function WorkingStack() {
     return (
-        <section className="section reveal" aria-labelledby="stack-title">
-            <div className="mb-7">
-                <h2 className="section-title" id="stack-title">Working stack</h2>
-                <p className="section-lede">Tools I use to move from idea to shipped product.</p>
-            </div>
-            <dl className="m-0 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line max-[760px]:grid-cols-1">
+        <section className="section" aria-labelledby="stack-title">
+            <h2 className="section-title" id="stack-title">Working stack</h2>
+            <p className="section-lede">Tools I use to move from idea to shipped product.</p>
+            <dl className="mt-9 mb-0 grid gap-y-7">
                 {stack.map((group) => (
-                    <div className="bg-surface p-5 max-[760px]:p-4" key={group.label}>
-                        <dt className="font-mono text-[11px] font-semibold tracking-[0.06em] text-faint uppercase">{group.label}</dt>
-                        <dd className="mt-4 mb-0">
-                            <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                    <div className="grid grid-cols-[150px_minmax(0,1fr)] items-start gap-x-7 gap-y-3 max-[760px]:grid-cols-1" key={group.label}>
+                        <dt className="text-[16px] leading-[21px] text-muted">{group.label}</dt>
+                        <dd className="m-0">
+                            <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-3 p-0">
                                 {group.tools.map((tool) => (
-                                    <li className="inline-flex min-h-9 items-center gap-2 rounded-md border border-line bg-surface-soft px-3 py-1.5 text-[13px] font-medium leading-tight text-ink transition-colors hover:border-strong-line" key={tool.name}>
-                                        {tool.icon && <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={tool.icon.path} /></svg>}
+                                    <li className="inline-flex items-center gap-2.5 text-[17px] leading-tight" key={tool.name}>
+                                        {tool.icon ? <svg className="size-[18px] shrink-0 text-muted" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={tool.icon.path} /></svg> : null}
                                         {tool.name}
                                     </li>
                                 ))}

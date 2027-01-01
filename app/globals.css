@@ -233,6 +233,30 @@ html.theme-transition::view-transition-new(root) {
     from { opacity: 0; }
 }
 
+/* The bio is an even block: every line, the last included, fills the width.
+   The widths are in em because they are fitted to this text: 27.2em sets it in
+   four near-equal lines and 19em in six. Refit both if the copy changes. */
+.intro-bio {
+    width: 27.2em;
+    max-width: 100%;
+    margin: 0;
+    font-size: min(18px, calc((100vw - 352px) / 27.2));
+    line-height: 1.55;
+    text-align: justify;
+    text-align-last: justify;
+}
+
+@media (max-width: 760px) {
+    .intro-bio { font-size: 18px; }
+}
+
+@media (max-width: 540px) {
+    .intro-bio {
+        width: 19em;
+        font-size: min(18px, calc((100vw - 40px) / 19));
+    }
+}
+
 /* The one loud element: a solid panel holding a year of daily practice. */
 .practice {
     --contribution-0: rgb(255 255 255 / 0.1);
