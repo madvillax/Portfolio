@@ -1,12 +1,12 @@
 # MyPortfolio
 
-A personal portfolio website showcasing projects, skills, and contact information. Built with Next.js, Tailwind CSS and Framer Motion.
+A personal portfolio website showcasing projects, skills, and contact information. Built with Next.js and Tailwind CSS.
 
 ## Features
 
 - Minimal landing page with profile, capabilities, and selected projects
 - Dedicated project index at `/projects`
-- Responsive document-style layout with system light and dark themes
+- Responsive document-style layout with a light and dark theme toggle
 
 ## Tech stack
 
@@ -16,7 +16,7 @@ A personal portfolio website showcasing projects, skills, and contact informatio
 
 ## Local development
 
-Prerequisites: Node.js (18+ recommended) and npm or yarn.
+Prerequisites: Node.js 20.9+ and npm or yarn.
 
 1. Install dependencies
 
@@ -51,7 +51,6 @@ next.config.ts
 package.json
 postcss.config.mjs
 README.md
-tailwind.config.ts
 tsconfig.json
 app/
 	globals.css

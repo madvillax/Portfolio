@@ -5,6 +5,7 @@ export default defineConfig([
     ...nextVitals,
     globalIgnores([
         ".next/**",
+        ".delta/**",
         "out/**",
         "build/**",
         "next-env.d.ts",

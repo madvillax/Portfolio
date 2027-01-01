@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
 
 export const metadata: Metadata = {
-    title: "How do I get my hands dirty with RAG applications? Part 1 | Mohit Sharma",
+    title: "How do I get my hands dirty with RAG applications? Part 1",
     description: "My RAG journey: understanding retrieval, indexing, embeddings, and the components behind Convo, a terminal-first RAG application built from scratch.",
     openGraph: {
         title: "How do I get my hands dirty with RAG applications? Part 1",

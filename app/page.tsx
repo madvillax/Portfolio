@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
-import { GithubLogo } from "@phosphor-icons/react/dist/ssr/GithubLogo";
 import { LinkedinLogo } from "@phosphor-icons/react/dist/ssr/LinkedinLogo";
 import { XLogo } from "@phosphor-icons/react/dist/ssr/XLogo";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
@@ -9,12 +8,13 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import ProjectsSection from "@/components/ProjectsSection";
 import GitHubContributions from "@/components/GitHubContributions";
 import WorkingStack from "@/components/WorkingStack";
+import { contactLinks, externalLinkProps } from "@/lib/site";
 
 const socialLinks = [
-    { label: "Email", href: "mailto:mohit.sharma80805@gmail.com", icon: EnvelopeSimple, className: "text-ink" },
-    { label: "GitHub", href: "https://github.com/madvillax", icon: GithubLogo, className: "social-logo--mono" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/mohit-sharma-432939271", icon: LinkedinLogo, className: "text-[#0a66c2]" },
-    { label: "X", href: "https://x.com/madvillax", icon: XLogo, className: "social-logo--mono" },
+    { label: "Email", href: contactLinks.email, icon: <EnvelopeSimple size={22} aria-hidden="true" />, className: "text-ink" },
+    { label: "GitHub", href: contactLinks.github, icon: <span className="size-[22px] bg-current [mask:url('/github-mark.svg')_center/contain_no-repeat]" aria-hidden="true" />, className: "social-logo--mono" },
+    { label: "LinkedIn", href: contactLinks.linkedin, icon: <LinkedinLogo size={22} weight="fill" aria-hidden="true" />, className: "text-[#0a66c2]" },
+    { label: "X", href: contactLinks.x, icon: <XLogo size={22} aria-hidden="true" />, className: "social-logo--mono" },
 ];
 
 export default function Home() {
@@ -22,38 +22,33 @@ export default function Home() {
         <div>
             <section className="border-b border-line px-9 pt-14 pb-12 max-[760px]:px-5 max-[760px]:pt-9 max-[760px]:pb-10" aria-labelledby="intro-title">
                 <h1 className="intro-rise relative m-0 max-w-[760px] font-sans text-[clamp(23px,2.6vw,32px)] leading-[1.22] font-semibold tracking-[-0.04em] text-balance" id="intro-title"><span className="absolute right-full" aria-hidden="true">“</span>Living life as an artist is a practice. You are either engaging in the practice or you’re not.”</h1>
-                <p className="intro-rise mt-3 mb-0 text-[13px] font-medium text-faint" style={{ "--i": 1 } as React.CSSProperties}>Rick Rubin</p>
+                <p className="intro-rise mt-3 mb-0 text-[13px] font-medium text-faint" style={{ "--i": 1 }}>Rick Rubin</p>
 
-                <p className="intro-rise mt-8 mb-0 max-w-[62ch] text-[clamp(16px,1.3vw,19px)] leading-[1.6] text-muted text-pretty" style={{ "--i": 2 } as React.CSSProperties}>
+                <p className="intro-rise mt-8 mb-0 max-w-[62ch] text-[clamp(16px,1.3vw,19px)] leading-[1.6] text-muted text-pretty" style={{ "--i": 2 }}>
                     Hi, my name is Mohit and I’m a Full-Stack Developer. Aside from Fullstack, I love understanding more and more about AI and Deep Learning. I’m more of a curator than a creator. I think I have a pretty good taste in design because I consume a lot of artistic stuff and always find myself noticing the small details. Other than tech, I love hip-hop and cinema. I listen to a lot of music and watch a lot of movies.
                 </p>
 
-                <p className="intro-rise mt-5 mb-0 max-w-[62ch] text-[14px] leading-[1.55] text-ink/80 text-pretty" style={{ "--i": 3 } as React.CSSProperties}>
+                <p className="intro-rise mt-5 mb-0 max-w-[62ch] text-[14px] leading-[1.55] text-ink/80 text-pretty" style={{ "--i": 3 }}>
                     I can help scope the product, build the first version, or take ownership of the next stage.
                 </p>
 
-                <div className="intro-rise mt-7 flex flex-wrap items-center gap-2.5" style={{ "--i": 4 } as React.CSSProperties}>
+                <div className="intro-rise mt-7 flex flex-wrap items-center gap-2.5" style={{ "--i": 4 }}>
                     <Link className="btn btn--primary" href="/projects">View projects <ArrowRight className="btn__arrow btn__arrow--right" size={14} aria-hidden="true" /></Link>
-                    <a className="btn" href="mailto:mohit.sharma80805@gmail.com">Email me</a>
+                    <a className="btn" href={contactLinks.email}>Email me</a>
                     <span className="ml-1.5 inline-flex min-h-10 items-center gap-2 text-[12px] font-medium text-muted"><span className="size-[7px] rounded-full bg-status shadow-[0_0_0_3px_color-mix(in_srgb,var(--status)_16%,transparent)]" aria-hidden="true" />Open to remote work</span>
                 </div>
 
-                <nav className="intro-rise mt-9 flex flex-wrap gap-2 border-t border-line pt-5" style={{ "--i": 5 } as React.CSSProperties} aria-label="Social links">
+                <nav className="intro-rise mt-9 flex flex-wrap gap-2 border-t border-line pt-5" style={{ "--i": 5 }} aria-label="Social links">
                     {socialLinks.map((link) => (
                         <a
                             key={link.label}
                             href={link.href}
-                            target={link.href.startsWith("http") ? "_blank" : undefined}
-                            rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                            {...externalLinkProps(link.href)}
                             aria-label={link.label}
                             title={link.label}
                             className={`inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface no-underline transition-[background-color,border-color,translate,scale] duration-200 hover:-translate-y-0.5 hover:border-strong-line hover:bg-surface-soft active:scale-[0.96] motion-reduce:transition-none ${link.className}`}
                         >
-                            {link.label === "GitHub" ? (
-                                <span className="size-[22px] bg-current [mask:url('/github-mark.svg')_center/contain_no-repeat]" aria-hidden="true" />
-                            ) : (
-                                <link.icon size={22} weight={link.label === "LinkedIn" ? "fill" : "regular"} aria-hidden="true" />
-                            )}
+                            {link.icon}
                         </a>
                     ))}
                 </nav>
@@ -101,7 +96,7 @@ export default function Home() {
                 <p className="eyebrow">Have a project in mind?</p>
                 <h2 className="section-title max-w-[18ch] text-[clamp(28px,3.4vw,40px)] leading-[1.1] text-balance" id="contact-title">Let&apos;s make the next useful thing.</h2>
                 <p className="section-lede mt-4 mb-7 text-[15px]">Tell me what you are building, where it is stuck, and what a good outcome looks like.</p>
-                <a className="btn btn--primary" href="mailto:mohit.sharma80805@gmail.com">
+                <a className="btn btn--primary" href={contactLinks.email}>
                     Start a conversation <ArrowUpRight className="btn__arrow" size={14} aria-hidden="true" />
                 </a>
             </section>

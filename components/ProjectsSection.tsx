@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import CountBadge from "@/components/CountBadge";
 import ProjectCard from "@/components/ProjectCard";
 import { projects, type Project } from "@/data/projects";
 
@@ -22,10 +23,23 @@ const convo: Project = {
 
 const homepageProjects = projects.map((project) => project.title === "Kropify" ? convo : project);
 
-export function ProjectList({ items }: { items: Project[] }) {
+type ProjectListProps = {
+    items: Project[];
+    /** Set when the list opens the page, so its first image is the largest paint. */
+    prioritizeFirstImage?: boolean;
+};
+
+export function ProjectList({ items, prioritizeFirstImage = false }: ProjectListProps) {
     return (
         <div className="project-grid">
-            {items.map((project, index) => <ProjectCard key={project.id} project={project} lead={index === 0 && items.length % 2 === 1} />)}
+            {items.map((project, index) => (
+                <ProjectCard
+                    key={project.id}
+                    project={project}
+                    lead={index === 0 && items.length % 2 === 1}
+                    priorityImage={prioritizeFirstImage && index === 0}
+                />
+            ))}
         </div>
     );
 }
@@ -37,7 +51,7 @@ export default function ProjectsSection() {
                 <div>
                     <div className="flex items-center gap-2.5">
                         <h2 className="section-title" id="selected-projects">Projects</h2>
-                        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[11px] leading-[1.4] text-muted" aria-label={`${homepageProjects.length} projects`}>{homepageProjects.length}</span>
+                        <CountBadge className="px-2 py-0.5 text-[11px] leading-[1.4]" count={homepageProjects.length} label="projects" />
                     </div>
                     <p className="section-lede">AI products, developer tools, and interfaces built around real problems.</p>
                 </div>

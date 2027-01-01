@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
 
 export const metadata: Metadata = {
-    title: "Blog | Mohit Sharma",
+    title: "Blog",
     description: "Writing about building AI applications, learning in public, and understanding how things work under the hood.",
     openGraph: {
         title: "Blog | Mohit Sharma",

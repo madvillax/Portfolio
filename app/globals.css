@@ -218,8 +218,9 @@ html.theme-transition::view-transition-new(root) {
 }
 
 /* Motion: a short staggered load-in for the intro, and a gentle reveal as
-   later sections scroll into view. Both are skipped for reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
+   later sections scroll into view. Both are skipped for reduced motion, and in
+   print, where nothing scrolls and unrevealed sections would stay invisible. */
+@media screen and (prefers-reduced-motion: no-preference) {
     .intro-rise {
         animation: intro-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
         animation-delay: calc(var(--i, 0) * 70ms);
@@ -269,7 +270,7 @@ html.theme-transition::view-transition-new(root) {
     background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 10%, transparent), color-mix(in srgb, var(--ink) 4%, transparent));
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent), 0 3px 12px rgb(0 0 0 / 0.05);
     backdrop-filter: blur(12px);
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), height 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+    transition: translate 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), height 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
 }
 
 .sidebar-nav__item {
@@ -380,19 +381,121 @@ html.theme-transition::view-transition-new(root) {
 }
 
 @media (max-width: 760px) {
-    .sidebar-nav { width: auto; min-width: 0; }
-    .sidebar-nav__list { flex-direction: row; gap: 0; }
-    .sidebar-nav__link { min-height: 36px; padding: 0 5px; font-size: 11px; }
-    .sidebar-nav__indicator { border-radius: 8px; }
+    .sidebar-nav,
     .sidebar-dinosaur { display: none; }
 }
 
-@media (max-width: 390px) {
-    .sidebar-nav__link { padding: 0 3px; font-size: 10px; }
+/* Mobile bottom bar. The glass is a tinted, saturated blur lit by a bright top
+   rim and a faint lower one. The tint stays heavy enough for the labels to read
+   over both the page and the pink footer. */
+.mobile-nav {
+    --glass: color-mix(in srgb, var(--surface) 72%, transparent);
+    --glass-rim: rgb(255 255 255 / 0.2);
+    --glass-rim-low: rgb(255 255 255 / 0.06);
+    --glass-pill: rgb(255 255 255 / 0.14);
+    --glass-shadow: rgb(0 0 0 / 0.45);
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    display: none;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    margin-inline: auto;
+    padding: 5px;
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--glass-rim-low), transparent 55%), var(--glass);
+    box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low), 0 12px 32px -6px var(--glass-shadow);
+    backdrop-filter: blur(20px) saturate(180%);
+    transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-theme="light"] .mobile-nav {
+    --glass-rim: rgb(255 255 255 / 0.95);
+    --glass-rim-low: rgb(255 255 255 / 0.4);
+    --glass-pill: rgb(0 0 0 / 0.08);
+    --glass-shadow: rgb(0 0 0 / 0.22);
+}
+
+.mobile-nav__list {
+    position: relative;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    /* Slides belong to the bar, not to page scrolling or text selection. */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.mobile-nav__indicator {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    opacity: 0;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--glass-pill);
+    box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low);
+    pointer-events: none;
+    transition: translate 460ms cubic-bezier(0.34, 1.3, 0.64, 1), width 460ms cubic-bezier(0.34, 1.3, 0.64, 1), scale 320ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 160ms ease;
+}
+
+.mobile-nav__link {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    gap: clamp(4px, 1.6vw, 7px);
+    padding: 0 clamp(4px, calc(6.4vw - 15px), 16px);
+    border-radius: 999px;
+    color: color-mix(in srgb, var(--ink) 80%, transparent);
+    font-size: clamp(11px, 3.3vw, 13px);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-touch-callout: none;
+    transition: color 200ms ease, transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mobile-nav__link[data-lit] { color: var(--ink); }
+.mobile-nav__link svg { flex: none; }
+
+/* Touch: the glass swells slightly while the pressed item sinks into it. */
+.mobile-nav:has(.mobile-nav__link:active) { transform: scale(1.03); }
+.mobile-nav__link:active { transform: scale(0.94); }
+
+/* Hold and slide: the pill lifts off the bar and trails the finger closely. */
+.mobile-nav[data-sliding] { transform: scale(1.03); }
+.mobile-nav[data-sliding] .mobile-nav__link { transform: none; }
+.mobile-nav[data-sliding] .mobile-nav__link[data-lit] { transform: scale(1.06); }
+.mobile-nav[data-sliding] .mobile-nav__indicator {
+    scale: 1.05 1.14;
+    transition-duration: 90ms, 220ms, 320ms, 160ms;
+    transition-timing-function: ease-out;
+}
+
+@media (max-width: 760px) {
+    .mobile-nav { display: block; }
+    /* Keep keyboard focus from landing behind the bar. */
+    html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+    /* Next scrolls a new page's first element into view; include the header above it. */
+    #main-content > * { scroll-margin-top: 200px; }
+}
+
+@media print {
+    .mobile-nav { display: none; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mobile-nav { --glass: var(--surface); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
     .sidebar-nav__indicator { background: var(--surface-soft); backdrop-filter: none; }
+    .mobile-nav { --glass: var(--surface); backdrop-filter: none; }
 }
 
 .project-grid {
@@ -570,6 +673,10 @@ html.theme-transition::view-transition-new(root) {
         display: flex;
         align-items: stretch;
     }
+
+    /* Stacked, the lead card's text lines up with its image like every other card. */
+    .project-card--lead .project-card__media { padding: 24px 24px 0; }
+    .project-card--lead .project-card__body { padding: 24px; }
 }
 
 @media (max-width: 760px) {

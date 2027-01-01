@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useSlidingIndicator } from "@/lib/useSlidingIndicator";
 
 const links = [
     { label: "Work", href: "/#work" },
@@ -15,90 +16,60 @@ const links = [
 function subscribeToHash(onChange: () => void) {
     window.addEventListener("hashchange", onChange);
     window.addEventListener("popstate", onChange);
-    window.addEventListener("portfolio-navigation", onChange);
     return () => {
         window.removeEventListener("hashchange", onChange);
         window.removeEventListener("popstate", onChange);
-        window.removeEventListener("portfolio-navigation", onChange);
     };
 }
 
-function getHash() {
-    return window.location.hash;
-}
+const getHash = () => window.location.hash;
+const getServerHash = () => "";
 
-function getServerHash() {
-    return "";
-}
-
-export default function SidebarNavigation() {
-    const pathname = usePathname();
-    const hash = useSyncExternalStore(subscribeToHash, getHash, getServerHash);
-    const [pendingHash, setPendingHash] = useState<{ value: string; previous: string } | null>(null);
-    const [hovered, setHovered] = useState<number | null>(null);
-    const [focused, setFocused] = useState<number | null>(null);
-    const listRef = useRef<HTMLUListElement>(null);
-    const indicatorRef = useRef<HTMLSpanElement>(null);
-    const selectedHash = pendingHash && pendingHash.previous === hash ? pendingHash.value : hash;
-    const activeIndex = links.findIndex((link) => pathname === "/"
-        ? link.href === `/${selectedHash}` && selectedHash !== ""
-        : !link.href.includes("#") && (pathname === link.href || pathname.startsWith(`${link.href}/`)));
-    const highlightedIndex = hovered ?? focused;
+/**
+ * The home page section the visitor last navigated to.
+ *
+ * next/link uses history.pushState, which fires neither hashchange nor popstate,
+ * so a clicked section wins until the browser reports a navigation of its own.
+ */
+function useHomeHash() {
+    const locationHash = useSyncExternalStore(subscribeToHash, getHash, getServerHash);
+    const [clickedHash, setClickedHash] = useState<string | null>(null);
 
     useEffect(() => {
-        window.dispatchEvent(new Event("portfolio-navigation"));
-    }, [pathname]);
-
-    useEffect(() => {
-        function clearPendingHash() {
-            setPendingHash(null);
-        }
-
-        window.addEventListener("hashchange", clearPendingHash);
-        window.addEventListener("popstate", clearPendingHash);
-        return () => {
-            window.removeEventListener("hashchange", clearPendingHash);
-            window.removeEventListener("popstate", clearPendingHash);
-        };
-    }, []);
-
-    useEffect(() => {
-        function syncHomeLink(event: MouseEvent) {
+        function trackHomeLink(event: MouseEvent) {
             if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
             const link = event.target.closest("a[href]");
             if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return;
             const url = new URL(link.href);
-            if (url.origin === window.location.origin && url.pathname === "/") {
-                setPendingHash({ value: url.hash, previous: hash });
-            }
+            if (url.origin === window.location.origin && url.pathname === "/") setClickedHash(url.hash);
         }
 
-        document.addEventListener("click", syncHomeLink);
-        return () => document.removeEventListener("click", syncHomeLink);
-    }, [hash]);
+        const clearClickedHash = () => setClickedHash(null);
 
-    useLayoutEffect(() => {
-        const list = listRef.current;
-        const indicator = indicatorRef.current;
-        if (!list || !indicator) return;
+        document.addEventListener("click", trackHomeLink);
+        const unsubscribe = subscribeToHash(clearClickedHash);
+        return () => {
+            document.removeEventListener("click", trackHomeLink);
+            unsubscribe();
+        };
+    }, []);
 
-        function updateIndicator() {
-            const item = highlightedIndex === null ? null : list?.querySelectorAll("li")[highlightedIndex];
-            if (!item || !indicator) {
-                if (indicator) indicator.style.opacity = "0";
-                return;
-            }
-            indicator.style.width = `${item.offsetWidth}px`;
-            indicator.style.height = `${item.offsetHeight}px`;
-            indicator.style.transform = `translate(${item.offsetLeft}px, ${item.offsetTop}px)`;
-            indicator.style.opacity = "1";
-        }
+    return clickedHash ?? locationHash;
+}
 
-        updateIndicator();
-        const observer = new ResizeObserver(updateIndicator);
-        observer.observe(list);
-        return () => observer.disconnect();
-    }, [highlightedIndex]);
+function isActive(href: string, pathname: string, hash: string) {
+    if (href.startsWith("/#")) return pathname === "/" && href === `/${hash}`;
+    return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export default function SidebarNavigation() {
+    const pathname = usePathname();
+    const hash = useHomeHash();
+    const [hovered, setHovered] = useState<number | null>(null);
+    const [focused, setFocused] = useState<number | null>(null);
+    const listRef = useRef<HTMLUListElement>(null);
+    const indicatorRef = useRef<HTMLSpanElement>(null);
+    useSlidingIndicator({ listRef, indicatorRef, index: hovered ?? focused });
 
     return (
         <nav className="sidebar-nav" aria-label="Primary navigation" onMouseLeave={() => setHovered(null)}>
@@ -109,7 +80,7 @@ export default function SidebarNavigation() {
                         <Link
                             className="sidebar-nav__link"
                             href={link.href}
-                            aria-current={activeIndex === index ? (link.href.includes("#") ? "location" : "page") : undefined}
+                            aria-current={isActive(link.href, pathname, hash) ? (link.href.includes("#") ? "location" : "page") : undefined}
                             onMouseEnter={() => {
                                 if (window.matchMedia("(hover: hover)").matches) setHovered(index);
                             }}
@@ -117,10 +88,6 @@ export default function SidebarNavigation() {
                                 if (event.currentTarget.matches(":focus-visible")) setFocused(index);
                             }}
                             onBlur={() => setFocused(null)}
-                            onClick={() => {
-                                const nextHash = link.href.startsWith("/#") ? link.href.slice(1) : "";
-                                setPendingHash({ value: nextHash, previous: hash });
-                            }}
                         >
                             {link.label}
                         </Link>
