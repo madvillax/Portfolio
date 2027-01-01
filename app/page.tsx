@@ -6,6 +6,7 @@ import { XLogo } from "@phosphor-icons/react/dist/ssr/XLogo";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import ProjectsSection from "@/components/ProjectsSection";
 import GitHubContributions from "@/components/GitHubContributions";
+import VideosSection from "@/components/VideosSection";
 import WorkingStack from "@/components/WorkingStack";
 import { contactLinks, externalLinkProps } from "@/lib/site";
 
@@ -89,6 +90,8 @@ export default function Home() {
             </section>
 
             <ProjectsSection />
+
+            <VideosSection />
 
             <WorkingStack />
 

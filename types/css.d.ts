@@ -6,5 +6,7 @@ declare module "react" {
         "--i"?: number;
         /** Panel tint behind a project screenshot, read by .project-card__media. */
         "--project-color"?: string;
+        /** Width divided by height of the open video, read by .video-player__panel. */
+        "--video-ratio"?: number;
     }
 }
