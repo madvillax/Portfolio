@@ -10,7 +10,7 @@ export default function Navbar() {
             <div className="flex flex-1 flex-col items-start p-7 max-[760px]:flex-row max-[760px]:items-center max-[760px]:justify-between max-[760px]:gap-4 max-[760px]:px-5 max-[760px]:py-5">
                 <Link className="inline-flex min-w-0 flex-col items-start gap-3.5 no-underline max-[760px]:flex-row max-[760px]:items-center" href="/" aria-label="Mohit Sharma, home">
                     <Image
-                        className="size-[54px] shrink-0 rounded-[2px] border border-strong-line bg-surface-soft object-cover saturate-110 contrast-105"
+                        className="size-[54px] shrink-0 rounded-[12px] bg-surface-soft object-cover"
                         src="/profile.jpg"
                         alt=""
                         width={54}
@@ -18,8 +18,8 @@ export default function Navbar() {
                         loading="eager"
                     />
                     <span className="grid leading-[1.25]">
-                        <strong className="font-sans text-2xl font-semibold tracking-[-0.04em]">Mohit Sharma</strong>
-                        <span className="mt-1 text-[12px] tracking-[0.01em] text-muted">AI Full-stack Developer</span>
+                        <strong className="font-serif text-[27px] font-normal tracking-[-0.01em]">Mohit Sharma</strong>
+                        <span className="mt-1 text-[14px] text-muted">AI Full-stack Developer</span>
                     </span>
                 </Link>
 

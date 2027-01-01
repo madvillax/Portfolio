@@ -3,7 +3,7 @@ export type Theme = "dark" | "light";
 export const themeStorageKey = "portfolio-theme";
 
 // Browser chrome colors. Keep in sync with --canvas in app/globals.css.
-const themeColors: Record<Theme, string> = { dark: "#0b0b0b", light: "#fafafa" };
+const themeColors: Record<Theme, string> = { dark: "#141413", light: "#fffaf8" };
 
 export function getTheme(): Theme {
     return document.documentElement.dataset.theme === "light" ? "light" : "dark";
