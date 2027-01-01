@@ -696,10 +696,7 @@ html.theme-transition::view-transition-new(root) {
 }
 
 /* Writing shares the portfolio palette and self-hosted typography. */
-.blog-header {
-    padding: 32px 36px 42px;
-    border-bottom: 1px solid var(--line);
-}
+.blog-header { padding: 40px 48px 40px; }
 
 .blog-back {
     display: inline-flex;
@@ -708,28 +705,23 @@ html.theme-transition::view-transition-new(root) {
     gap: 8px;
     margin-bottom: 36px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 15px;
     text-decoration: none;
 }
 
 .blog-back:hover { color: var(--ink); }
 
 .blog-eyebrow {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     color: var(--muted);
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 15px;
 }
 
 .blog-title {
     max-width: 880px;
     margin: 0;
-    font-size: clamp(34px, 4.2vw, 56px);
-    font-weight: 600;
+    font-size: clamp(38px, 4.6vw, 64px);
     line-height: 1.08;
-    letter-spacing: -0.045em;
     overflow-wrap: break-word;
 }
 
@@ -737,8 +729,8 @@ html.theme-transition::view-transition-new(root) {
     max-width: 620px;
     margin: 20px 0 0;
     color: var(--muted);
-    font-size: 17px;
-    line-height: 1.55;
+    font-size: 18px;
+    line-height: 1.5;
 }
 
 .blog-byline {
@@ -747,21 +739,19 @@ html.theme-transition::view-transition-new(root) {
     gap: 14px;
     margin: 28px 0 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 15px;
 }
 
 .blog-index {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 36px 56px;
+    padding: 0 48px 72px;
 }
 
 .blog-entry {
     display: grid;
     grid-template-columns: 128px minmax(0, 1fr);
     gap: 24px;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
     color: inherit;
     text-decoration: none;
 }
@@ -770,36 +760,33 @@ html.theme-transition::view-transition-new(root) {
     display: block;
     margin-top: 4px;
     color: var(--muted);
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .blog-entry h2 {
     max-width: 820px;
     margin: 0;
-    font-size: clamp(22px, 2.4vw, 30px);
-    font-weight: 500;
+    font-size: clamp(26px, 2.6vw, 34px);
     line-height: 1.2;
-    letter-spacing: -0.03em;
 }
 
 .blog-entry p {
     max-width: 660px;
     margin: 10px 0 0;
     color: var(--muted);
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 .blog-entry:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 .blog-reading-layout {
     display: grid;
-    grid-template-columns: 190px minmax(0, 740px);
+    grid-template-columns: 190px minmax(0, 680px);
     justify-content: space-between;
     align-items: start;
     gap: 44px;
-    padding: 48px 36px 72px;
+    padding: 32px 48px 88px;
 }
 
 .blog-toc { position: sticky; top: 28px; }
@@ -808,23 +795,23 @@ html.theme-transition::view-transition-new(root) {
     display: block;
     padding: 7px 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
     text-decoration: none;
 }
 .blog-toc a:hover { color: var(--ink); text-decoration: underline; }
-.blog-prose { min-width: 0; font-size: 17px; line-height: 1.85; }
+/* Long reading is set in the serif; tables and diagrams stay in the sans. */
+.blog-prose { min-width: 0; font-family: var(--font-geist-serif), Georgia, serif; font-size: 20px; line-height: 1.6; text-wrap: pretty; }
+.blog-prose :is(.blog-table-wrap, .blog-pipeline, .blog-end) { font-family: var(--font-questrial), sans-serif; }
 .blog-prose p { margin: 0 0 24px; color: var(--prose); }
 .blog-prose h2 {
     margin: 52px 0 20px;
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.035em;
+    font-size: 34px;
+    line-height: 1.15;
     scroll-margin-top: 28px;
 }
 .blog-prose h2:first-child { margin-top: 0; }
-.blog-prose h3 { margin: 32px 0 14px; font-size: 20px; font-weight: 500; }
+.blog-prose h3 { margin: 32px 0 12px; font-size: 25px; line-height: 1.25; }
 .blog-prose ol, .blog-prose ul { padding-left: 24px; color: var(--prose); }
 .blog-prose ul { list-style: disc outside; }
 .blog-prose ul > li::marker { color: var(--ink); font-size: 1em; }
@@ -832,18 +819,18 @@ html.theme-transition::view-transition-new(root) {
 .blog-prose li { margin-bottom: 10px; padding-left: 4px; }
 .blog-prose figure { margin: 36px 0; }
 .blog-prose a { color: var(--ink); text-decoration-color: var(--muted); }
-.blog-table-wrap { overflow-x: auto; margin: 28px 0; border: 1px solid var(--line); border-radius: 4px; }
-.blog-prose table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.6; }
+.blog-table-wrap { overflow-x: auto; margin: 28px 0; border: 1px solid var(--line); border-radius: 14px; }
+.blog-prose table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
 .blog-prose th, .blog-prose td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .blog-prose thead { background: var(--surface-soft); }
 .blog-prose th { font-weight: 500; }
 .blog-prose tbody th { width: 35%; }
 .blog-prose td { color: var(--muted); }
 .blog-prose tbody tr:last-child > * { border-bottom: 0; }
-.blog-end { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; }
+.blog-end { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
 
 @media (max-width: 1050px) {
-    .blog-reading-layout { grid-template-columns: minmax(0, 740px); justify-content: center; gap: 32px; }
+    .blog-reading-layout { grid-template-columns: minmax(0, 680px); justify-content: start; gap: 32px; }
     .blog-toc { position: static; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
     .blog-toc ol { display: flex; flex-wrap: wrap; gap: 0 20px; }
 }
@@ -851,25 +838,24 @@ html.theme-transition::view-transition-new(root) {
 @media (max-width: 760px) {
     .blog-header { padding: 24px 20px 32px; }
     .blog-back { margin-bottom: 28px; }
-    .blog-deck { font-size: 15px; }
+    .blog-deck { font-size: 17px; }
     .blog-index { padding: 0 20px 44px; }
     .blog-entry { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 20px 0; }
-    .blog-entry-date { font-size: 12px; }
-    .blog-entry h2 { font-size: 20px; }
-    .blog-entry p { margin-top: 8px; font-size: 13px; }
+    .blog-entry-date { font-size: 14px; }
+    .blog-entry h2 { font-size: 24px; }
+    .blog-entry p { margin-top: 8px; font-size: 15px; }
     .blog-reading-layout { padding: 32px 20px 48px; }
-    .blog-prose { font-size: 16px; line-height: 1.8; }
-    .blog-prose h2 { font-size: 25px; margin-top: 40px; }
+    .blog-prose { font-size: 18px; line-height: 1.6; }
+    .blog-prose h2 { font-size: 29px; margin-top: 40px; }
     .blog-prose th, .blog-prose td { padding: 12px; overflow-wrap: anywhere; }
 }
 
 .blog-prose .blog-pipeline {
     padding: 18px 20px;
-    border-left: 2px solid var(--strong-line);
+    border-radius: 14px;
     background: var(--surface-soft);
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 13px;
-    line-height: 2;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
 .blog-prose a.blog-project-link {
