@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import CountBadge from "@/components/CountBadge";
 import ProjectCard from "@/components/ProjectCard";
 import { projects, type Project } from "@/data/projects";
@@ -46,16 +45,16 @@ export function ProjectList({ items, prioritizeFirstImage = false }: ProjectList
 
 export default function ProjectsSection() {
     return (
-        <section className="section reveal" id="work" aria-labelledby="selected-projects">
-            <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
+        <section className="section" id="work" aria-labelledby="selected-projects">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
                 <div>
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-baseline gap-3">
                         <h2 className="section-title" id="selected-projects">Projects</h2>
-                        <CountBadge className="px-2 py-0.5 text-[11px] leading-[1.4]" count={homepageProjects.length} label="projects" />
+                        <CountBadge className="text-[17px]" count={homepageProjects.length} label="projects" />
                     </div>
                     <p className="section-lede">AI products, developer tools, and interfaces built around real problems.</p>
                 </div>
-                <Link className="btn" href="/projects">All projects <ArrowRight className="btn__arrow btn__arrow--right" size={14} aria-hidden="true" /></Link>
+                <Link className="btn" href="/projects">All projects</Link>
             </div>
             <ProjectList items={homepageProjects} />
         </section>
