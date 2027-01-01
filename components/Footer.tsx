@@ -1,10 +1,9 @@
 import Link from "next/link";
-import {
-    EnvelopeSimple,
-    GithubLogo,
-    LinkedinLogo,
-    XLogo,
-} from "@phosphor-icons/react/ssr";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { GithubLogo } from "@phosphor-icons/react/dist/ssr/GithubLogo";
+import { LinkedinLogo } from "@phosphor-icons/react/dist/ssr/LinkedinLogo";
+import { XLogo } from "@phosphor-icons/react/dist/ssr/XLogo";
+import { contactLinks, externalLinkProps } from "@/lib/site";
 
 const navigationLinks = [
     { label: "Home", href: "/" },
@@ -21,35 +20,31 @@ const footerLinkClass =
 const socialLinks = [
     {
         label: "Email",
-        href: "mailto:mohit.sharma80805@gmail.com",
+        href: contactLinks.email,
         icon: EnvelopeSimple,
         rotation: "-rotate-[4deg]",
     },
     {
         label: "LinkedIn",
-        href: "https://www.linkedin.com/in/mohit-sharma-432939271",
+        href: contactLinks.linkedin,
         icon: LinkedinLogo,
         rotation: "rotate-[3deg]",
     },
     {
         label: "GitHub",
-        href: "https://github.com/madvillax",
+        href: contactLinks.github,
         icon: GithubLogo,
         rotation: "-rotate-[2deg]",
     },
     {
         label: "X",
-        href: "https://x.com/madvillax",
+        href: contactLinks.x,
         icon: XLogo,
         rotation: "rotate-[4deg]",
     },
 ];
 
-type FooterProps = {
-    wordmarkColor?: string;
-};
-
-export default function Footer({ wordmarkColor = "#1C6146" }: FooterProps) {
+export default function Footer() {
     return (
         <footer className="border-t border-line bg-surface text-[#241217]">
             <div className="overflow-hidden rounded-l-[clamp(120px,16vw,220px)] bg-[#f4b8c8] max-[760px]:rounded-l-[64px]">
@@ -87,7 +82,7 @@ export default function Footer({ wordmarkColor = "#1C6146" }: FooterProps) {
                                         </p>
                                         <a
                                             className="w-fit text-[12px] font-semibold text-[#fff8fa] underline decoration-[#f4b8c8] decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                                            href="mailto:mohit.sharma80805@gmail.com"
+                                            href={contactLinks.email}
                                         >
                                             Say hello if you want to build something together.
                                         </a>
@@ -104,8 +99,7 @@ export default function Footer({ wordmarkColor = "#1C6146" }: FooterProps) {
                                         className={`${rotation} -ml-1 grid aspect-square place-items-center rounded-[16px] border-[4px] border-[#fff8fa] bg-black text-white no-underline shadow-[0_10px_20px_rgba(83,39,51,0.18)] transition-transform hover:-translate-y-2 hover:rotate-0 active:scale-[0.96] first:ml-0 max-[520px]:rounded-[12px] max-[520px]:border-[3px]`}
                                         href={href}
                                         key={label}
-                                        rel={href.startsWith("http") ? "noreferrer" : undefined}
-                                        target={href.startsWith("http") ? "_blank" : undefined}
+                                        {...externalLinkProps(href)}
                                         aria-label={label}
                                     >
                                         <Icon
@@ -119,10 +113,9 @@ export default function Footer({ wordmarkColor = "#1C6146" }: FooterProps) {
                         </div>
                     </div>
 
-                    <div className="mt-[clamp(20px,3vw,40px)] flex justify-end pb-4" aria-hidden="true">
+                    <div className="mt-[clamp(20px,3vw,40px)] flex justify-end pb-4 max-[760px]:pb-28" aria-hidden="true">
                         <p
-                            className="m-0 font-sans text-[clamp(96px,19vw,260px)] leading-[0.7] font-black tracking-[-0.105em] whitespace-nowrap"
-                            style={{ color: wordmarkColor }}
+                            className="m-0 font-sans text-[clamp(96px,19vw,260px)] text-[#1C6146] leading-[0.7] font-black tracking-[-0.105em] whitespace-nowrap"
                         >
                             mohit
                         </p>

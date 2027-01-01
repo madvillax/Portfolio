@@ -3,11 +3,23 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { GithubLogo } from "@phosphor-icons/react/dist/ssr/GithubLogo";
 import type { Project } from "@/data/projects";
 
+// Mirrors .project-grid: one column up to 900px (with the 240px sidebar from
+// 761px), then two columns until the page stops growing at 1500px.
+const singleColumnSizes = "(max-width: 760px) calc(100vw - 80px), (max-width: 900px) calc(100vw - 366px)";
+const cardSizes = `${singleColumnSizes}, (max-width: 1500px) calc(50vw - 208px), 542px`;
+const leadSizes = `${singleColumnSizes}, (max-width: 1500px) calc(53.5vw - 219px), 584px`;
+
+type ProjectCardProps = {
+    project: Project;
+    lead?: boolean;
+    priorityImage?: boolean;
+};
+
 function hasLink(value: string) {
     return value.startsWith("http");
 }
 
-export default function ProjectCard({ project, lead = false }: { project: Project; lead?: boolean }) {
+export default function ProjectCard({ project, lead = false, priorityImage = false }: ProjectCardProps) {
     const primaryLink = hasLink(project.link) ? project.link : null;
     const sourceLink = hasLink(project.github) && project.github !== project.link ? project.github : null;
     const destination = primaryLink ?? sourceLink;
@@ -18,7 +30,9 @@ export default function ProjectCard({ project, lead = false }: { project: Projec
                     src={project.image}
                     alt={`${project.title} project preview`}
                     fill
-                    sizes="(max-width: 760px) calc(100vw - 80px), (max-width: 1280px) 40vw, 560px"
+                    sizes={lead ? leadSizes : cardSizes}
+                    loading={priorityImage ? "eager" : "lazy"}
+                    fetchPriority={priorityImage ? "high" : undefined}
                     className="object-contain"
                 />
             ) : null}
@@ -29,7 +43,8 @@ export default function ProjectCard({ project, lead = false }: { project: Projec
         <article className={`project-card${lead ? " project-card--lead" : ""}`}>
             <div className="project-card__media">
                 {destination ? (
-                    <a className="block no-underline" href={destination} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}>
+                    // The title links to the same place, so keep this copy out of the tab order.
+                    <a className="block no-underline" href={destination} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
                         {preview}
                     </a>
                 ) : preview}

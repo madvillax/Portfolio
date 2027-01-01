@@ -1,48 +1,41 @@
 "use client";
 
-import { Moon, Sun } from "@phosphor-icons/react";
+import { Moon } from "@phosphor-icons/react/dist/csr/Moon";
+import { Sun } from "@phosphor-icons/react/dist/csr/Sun";
 import { useRef, useSyncExternalStore } from "react";
+import { getTheme, setDocumentTheme, themeStorageKey } from "@/lib/theme";
+
+const themeChangeEvent = "portfolio-theme-change";
 
 function subscribe(onChange: () => void) {
     function syncStorage(event: StorageEvent) {
-        if (event.key !== "portfolio-theme" && event.key !== null) return;
-        const theme = event.newValue === "light" ? "light" : "dark";
-        document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#fafafa" : "#0b0b0b");
+        if (event.key !== themeStorageKey && event.key !== null) return;
+        setDocumentTheme(event.newValue === "light" ? "light" : "dark");
         onChange();
     }
 
-    window.addEventListener("portfolio-theme-change", onChange);
+    window.addEventListener(themeChangeEvent, onChange);
     window.addEventListener("storage", syncStorage);
     return () => {
-        window.removeEventListener("portfolio-theme-change", onChange);
+        window.removeEventListener(themeChangeEvent, onChange);
         window.removeEventListener("storage", syncStorage);
     };
 }
 
-function getSnapshot() {
-    return document.documentElement.dataset.theme === "light";
-}
-
-function getServerSnapshot() {
-    return false;
+function applyTheme() {
+    const theme = getTheme() === "light" ? "dark" : "light";
+    setDocumentTheme(theme);
+    try {
+        localStorage.setItem(themeStorageKey, theme);
+    } catch {
+        // The toggle still works when browser storage is unavailable.
+    }
+    window.dispatchEvent(new Event(themeChangeEvent));
 }
 
 export default function ThemeToggle() {
-    const isLight = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+    const isLight = useSyncExternalStore(subscribe, getTheme, () => "dark") === "light";
     const transitionInProgress = useRef(false);
-
-    function applyTheme() {
-        const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-        document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#fafafa" : "#0b0b0b");
-        try {
-            localStorage.setItem("portfolio-theme", theme);
-        } catch {
-            // The toggle still works when browser storage is unavailable.
-        }
-        window.dispatchEvent(new Event("portfolio-theme-change"));
-    }
 
     function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
         if (transitionInProgress.current) return;
@@ -68,13 +61,11 @@ export default function ThemeToggle() {
             );
         }, () => {});
 
-        transition.finished.then(() => {
+        const finish = () => {
             document.documentElement.classList.remove("theme-transition");
             transitionInProgress.current = false;
-        }, () => {
-            document.documentElement.classList.remove("theme-transition");
-            transitionInProgress.current = false;
-        });
+        };
+        transition.finished.then(finish, finish);
     }
 
     return (
