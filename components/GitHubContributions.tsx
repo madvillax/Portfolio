@@ -49,28 +49,26 @@ export default function GitHubContributions() {
     }
 
     return (
-        <section className="mt-8 border-t border-line pt-5" aria-labelledby="github-activity-title">
-            <div className="mb-3 flex max-w-[780px] flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h2 id="github-activity-title" className="m-0 text-[13px] font-semibold">GitHub contributions</h2>
-                <a className="text-[12px] font-semibold text-muted no-underline transition-colors hover:text-ink" href={contactLinks.github} {...externalLinkProps(contactLinks.github)}>@{githubUsername}<span className="ml-1 text-faint" aria-hidden="true">↗</span></a>
+        <section className="practice" aria-labelledby="github-activity-title">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 id="github-activity-title" className="practice__note m-0 font-sans tracking-normal">GitHub contributions</h2>
+                <a className="practice__note underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white" href={contactLinks.github} {...externalLinkProps(contactLinks.github)}>@{githubUsername}</a>
             </div>
-            <div className="min-h-[127px] max-w-[780px]">
+            <p className="practice__count" role="status">{contributions ? `${total.toLocaleString("en-US")} contributions in the last year` : "Activity over the last year"}</p>
+            <div className="practice__graph mt-5">
                 {contributions ? <ContributionCalendar contributions={contributions} total={total} /> : (
-                    <div className="flex min-h-[127px] flex-wrap content-center items-center gap-3 text-[13px] text-muted">
+                    <div className="practice__note flex min-h-[116px] flex-wrap content-center items-center gap-3">
                         <p className="m-0" role="status">{failed ? "GitHub activity is temporarily unavailable." : "Loading GitHub activity…"}</p>
                         {failed ? (
-                            <button type="button" className="cursor-pointer rounded-md border border-line bg-surface-soft px-3 py-1.5 text-[12px] font-medium text-ink hover:border-strong-line" onClick={retry}>Retry</button>
+                            <button type="button" className="min-h-10 cursor-pointer rounded-[10px] bg-white px-4 text-[14px] font-medium text-brand hover:bg-white/90" onClick={retry}>Retry</button>
                         ) : null}
                     </div>
                 )}
             </div>
-            <div className="mt-2 flex max-w-[780px] flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] text-faint">
-                <span role="status">{contributions ? `${total.toLocaleString("en-US")} contributions in the last year` : "Activity over the last year"}</span>
-                <div className="flex items-center gap-1.5" role="group" aria-label="Contribution color scale, from less to more">
-                    <span>Less</span>
-                    {contributionColors.map((color) => <span key={color} className="size-2.5 rounded-[2px]" style={{ backgroundColor: color }} aria-hidden="true" />)}
-                    <span>More</span>
-                </div>
+            <div className="practice__note mt-3 flex items-center justify-end gap-1.5" role="group" aria-label="Contribution color scale, from less to more">
+                <span className="mr-0.5">Less</span>
+                {contributionColors.map((color) => <span key={color} className="size-3 rounded-[3px]" style={{ backgroundColor: color }} aria-hidden="true" />)}
+                <span className="ml-0.5">More</span>
             </div>
         </section>
     );

@@ -5,9 +5,9 @@ import type { Project } from "@/data/projects";
 
 // Mirrors .project-grid: one column up to 900px (with the 240px sidebar from
 // 761px), then two columns until the page stops growing at 1500px.
-const singleColumnSizes = "(max-width: 760px) calc(100vw - 80px), (max-width: 900px) calc(100vw - 366px)";
-const cardSizes = `${singleColumnSizes}, (max-width: 1500px) calc(50vw - 208px), 542px`;
-const leadSizes = `${singleColumnSizes}, (max-width: 1500px) calc(53.5vw - 219px), 584px`;
+const singleColumnSizes = "(max-width: 760px) calc(100vw - 72px), (max-width: 900px) calc(100vw - 392px)";
+const cardSizes = `${singleColumnSizes}, (max-width: 1500px) calc(50vw - 238px), 512px`;
+const leadSizes = `${singleColumnSizes}, (max-width: 1500px) calc(60vw - 282px), 618px`;
 
 type ProjectCardProps = {
     project: Project;
@@ -41,7 +41,7 @@ export default function ProjectCard({ project, lead = false, priorityImage = fal
 
     return (
         <article className={`project-card${lead ? " project-card--lead" : ""}`}>
-            <div className="project-card__media">
+            <div className="project-card__media" style={{ "--project-color": project.accentColor }}>
                 {destination ? (
                     // The title links to the same place, so keep this copy out of the tab order.
                     <a className="block no-underline" href={destination} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
@@ -60,14 +60,14 @@ export default function ProjectCard({ project, lead = false, priorityImage = fal
                     </h3>
                     <p className="project-card__description">{project.description}</p>
                     <ul className="project-card__stack" aria-label={`${project.title} technologies`}>
-                        {project.tech.map((technology, index) => <li key={`${technology}-${index}`}>{technology}</li>)}
+                        {project.tech.map((technology, index) => <li className="chip" key={`${technology}-${index}`}>{technology}</li>)}
                     </ul>
                 </div>
 
                 <div className="project-card__links">
                     {destination ? (
                         <a className="project-card__link" href={destination} target="_blank" rel="noreferrer" aria-label={`View ${project.title} project`}>
-                            View project <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+                            View project <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
                         </a>
                     ) : null}
                     {sourceLink ? (

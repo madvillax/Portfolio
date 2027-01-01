@@ -43,11 +43,11 @@ export default function ContributionCalendar({ contributions, total }: { contrib
                 <title id="contribution-calendar-title">{`${total.toLocaleString("en-US")} GitHub contributions in the last year`}</title>
                 <desc id="contribution-calendar-description">{`Daily contributions by ${githubUsername}. Brighter green squares indicate more contributions. Hover over a square for its date and count.`}</desc>
                 {["Mon", "Wed", "Fri"].map((day, index) => (
-                    <text key={day} x="0" y={41 + index * cell * 2} fill="var(--faint)" fontSize="9">{day}</text>
+                    <text key={day} x="0" y={41 + index * cell * 2} fill="#d3e3da" fontSize="9">{day}</text>
                 ))}
                 {weeks.map((week, weekIndex) => (
-                    <g key={weekIndex} transform={`translate(${labelGutter + weekIndex * cell}, 0)`}>
-                        {monthLabels.has(weekIndex) ? <text x="0" y="10" fill="var(--faint)" fontSize="9">{monthLabels.get(weekIndex)}</text> : null}
+                    <g className="practice__week" key={weekIndex} style={{ "--i": weekIndex }} transform={`translate(${labelGutter + weekIndex * cell}, 0)`}>
+                        {monthLabels.has(weekIndex) ? <text x="0" y="10" fill="#d3e3da" fontSize="9">{monthLabels.get(weekIndex)}</text> : null}
                         {week.map((day, dayIndex) => day ? (
                             <rect key={day.date} x="0" y={20 + dayIndex * cell} width="10" height="10" rx="2" fill={contributionColors[day.level]}>
                                 <title>{`${day.count} ${day.count === 1 ? "contribution" : "contributions"} on ${dateFormatter.format(toUtcDate(day.date))}`}</title>
