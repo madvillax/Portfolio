@@ -21,10 +21,10 @@ export default function Home() {
     return (
         <div>
             <section className="px-12 pt-20 pb-12 max-[760px]:px-5 max-[760px]:pt-10 max-[760px]:pb-8" aria-labelledby="intro-title">
-                <h1 className="intro-rise relative m-0 max-w-[27ch] text-[clamp(28px,3.2vw,46px)] leading-[1.18]" id="intro-title"><span className="absolute right-full" aria-hidden="true">“</span>Living life as an artist is a practice. You are either engaging in the practice or you’re not.”</h1>
-                <p className="intro-rise mt-5 mb-0 text-[16px] text-muted" style={{ "--i": 1 }}>Rick Rubin</p>
+                <h1 className="intro-rise relative m-0 max-w-[27ch] text-[clamp(28px,3.2vw,46px)] leading-[1.18] max-[760px]:sr-only" id="intro-title"><span className="absolute right-full" aria-hidden="true">“</span>Living life as an artist is a practice. You are either engaging in the practice or you’re not.”</h1>
+                <p className="intro-rise mt-5 mb-0 text-[16px] text-muted max-[760px]:sr-only" style={{ "--i": 1 }}>Rick Rubin</p>
 
-                <div className="mt-14 grid max-w-[960px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-12 gap-y-8 max-[1130px]:grid-cols-1 max-[760px]:mt-10">
+                <div className="mt-14 grid max-w-[820px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-12 gap-y-8 max-[1130px]:grid-cols-1 max-[760px]:mt-0">
                     <div className="intro-rise" style={{ "--i": 2 }}>
                         <p className="m-0 max-w-[40ch] text-[16px] leading-[1.5] text-muted text-pretty">
                             I build AI products and developer tools.
@@ -50,7 +50,7 @@ export default function Home() {
                         </nav>
                     </div>
 
-                    <p className="intro-rise intro-bio" style={{ "--i": 3 }}>
+                    <p className="intro-rise intro-bio max-[760px]:order-first" style={{ "--i": 3 }}>
                         Hi, I’m Mohit, a Full-Stack Developer who loves understanding more and more about AI and Deep Learning. I’m more of a curator than a creator, and I always find myself noticing the small details. Other than tech, I love hip-hop and cinema.
                     </p>
                 </div>
